@@ -1,0 +1,36 @@
+# Render Blueprint: deploys the Django backend and a Postgres database.
+# In Render: New -> Blueprint -> pick this repo -> fill in the variables marked "sync: false".
+services:
+  - type: web
+    name: portfolio-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: ./build.sh
+    startCommand: gunicorn config.wsgi --bind 0.0.0.0:$PORT --workers 2
+    healthCheckPath: /api/content/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.4
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false              # e.g. portfolio-api.onrender.com
+      - key: FRONTEND_ORIGINS
+        sync: false              # e.g. https://yashwardhan-portfolio-two.vercel.app
+      - key: DATABASE_URL
+        fromDatabase:
+          name: portfolio-db
+          property: connectionString
+      - key: DJANGO_SUPERUSER_USERNAME
+        value: owner
+      - key: DJANGO_SUPERUSER_EMAIL
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false              # the password you will type on /admin
+
+databases:
+  - name: portfolio-db
+    plan: free
