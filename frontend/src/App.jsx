@@ -5,6 +5,8 @@ import Navbar from './components/Navbar'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import ProjectDetail from './pages/ProjectDetail'
+import Resume from './pages/Resume'
+import Admin from './pages/Admin'
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -19,6 +21,10 @@ function ScrollManager() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
+  // Resume and admin pages are standalone: no site navigation or footer
+  const standalone = pathname.startsWith('/resume') || pathname.startsWith('/admin')
+
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -28,15 +34,18 @@ export default function App() {
         Skip to content
       </a>
       <ScrollManager />
-      <Navbar />
+      {!standalone && <Navbar />}
       <main id="main" className="flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects/:slug" element={<ProjectDetail />} />
+          <Route path="/resume" element={<Resume />} />
+          <Route path="/resume/:id" element={<Resume />} />
+          <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <Footer />
+      {!standalone && <Footer />}
     </div>
   )
 }

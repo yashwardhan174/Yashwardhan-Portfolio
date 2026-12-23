@@ -13,3 +13,11 @@ Thumbs.db
 
 # Personal editor settings
 .vscode/
+
+# Django backend
+backend/db.sqlite3
+backend/staticfiles/
+__pycache__/
+*.pyc
+.venv/
+venv/

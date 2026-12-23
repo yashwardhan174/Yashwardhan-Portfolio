@@ -98,3 +98,55 @@ If `VITE_FORMSPREE_ID` is empty, the form is hidden and visitors see only your d
 ## Tech
 
 React 18, React Router, Vite, Tailwind CSS, lucide-react, Formspree, Vercel
+
+## Admin: edit your resumes
+
+The site has a password-protected editor at `/admin`. It edits the site content through a small **Django** API in `backend/`, so changes show on the live site without touching code.
+
+### What you can do in `/admin`
+
+- Keep several resumes, one per kind of role (for example *Software engineering*, *Operations*, *Technical function*). Each one has its own page at `/resume/<id>` with a **Print or save as PDF** button.
+- For each resume, choose the headline and summary, pick which jobs, projects, skills and certifications appear and in what order, and which job bullet points to show.
+- Choose the default resume (the one the "Resume" buttons open).
+- Edit basic profile details (name, headline, contact links, short bio, "open to work").
+
+Every save keeps a copy of the previous version, so any change can be rolled back in the Django admin.
+
+### Run the backend locally
+
+```bash
+cd backend
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py import_content          # loads frontend/src/data/content.json into the database
+python manage.py createsuperuser         # the username and password you will use on /admin
+python manage.py runserver               # API at http://127.0.0.1:8000
+```
+
+In a second terminal, run the frontend with the API address set:
+
+```bash
+cd frontend
+echo "VITE_API_URL=http://127.0.0.1:8000" > .env.local
+npm run dev
+```
+
+Run the tests with `python manage.py test content`.
+
+### Deploy
+
+- **Frontend (Vercel, as now):** add the environment variable `VITE_API_URL` set to the address of your deployed backend.
+- **Backend (any Python host, such as Render or Railway):** set these variables:
+
+| Variable | Value |
+|---|---|
+| `DJANGO_SECRET_KEY` | A long random string |
+| `DJANGO_DEBUG` | `0` |
+| `DJANGO_ALLOWED_HOSTS` | Your backend domain, e.g. `portfolio-api.onrender.com` |
+| `FRONTEND_ORIGINS` | Your site, e.g. `https://yashwardhan-portfolio-two.vercel.app` |
+| `DATABASE_URL` | A Postgres URL from the host (SQLite is used if unset, which is fine for a trial but not for a live site) |
+
+Start command: `gunicorn config.wsgi` (after `python manage.py migrate` and `python manage.py import_content`).
+
+Create the admin login on the deployed backend with `python manage.py createsuperuser`. Its username and password are what you type on `/admin`.

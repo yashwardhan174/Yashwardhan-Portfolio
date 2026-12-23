@@ -9,10 +9,11 @@
     "phone": "+91 96304 21406",
     "github_url": "https://github.com/yashwardhan174",
     "linkedin_url": "https://www.linkedin.com/in/yashwardhan-nigam/",
-    "resume_url": "/resume.pdf",
+    "resume_url": "/resume",
     "photo_url": "/images/yashwardhan.webp",
     "open_to_work": true,
-    "availability_note": "Open to technical roles in software engineering."
+    "availability_note": "Open to technical roles in software engineering.",
+    "default_resume_id": "tech"
   },
   "timeline": [
     {
@@ -308,6 +309,130 @@
       "issuer": "Forage",
       "issued_on": "",
       "credential_url": ""
+    }
+  ],
+  "education": [
+    {
+      "school": "Shri Vaishnav Vidyapeeth Vishwavidyalaya",
+      "degree": "B.Tech in Computer Science Engineering",
+      "location": "Indore, India",
+      "start_date": "2022-09",
+      "end_date": "2026-06",
+      "details": [
+        "Specialization: Full-Stack Development and Blockchain, in collaboration with IBM",
+        "CGPA: 7.0 / 10"
+      ]
+    }
+  ],
+  "resumes": [
+    {
+      "id": "tech",
+      "label": "Software engineering",
+      "audience": "Software engineering and developer roles",
+      "headline": "Full-stack developer building web apps with React, Node.js and Python.",
+      "summary": "Computer Science graduate who builds web apps end to end, from the database to the interface. Has shipped an internal CRM with AI automation and a responsive online store, using JavaScript, Python, React, Node.js, Express and MySQL.",
+      "skills": [
+        "JavaScript",
+        "Python",
+        "SQL",
+        "React",
+        "HTML",
+        "CSS",
+        "Node.js",
+        "Express",
+        "REST APIs",
+        "MySQL",
+        "Git",
+        "GitHub"
+      ],
+      "experience": [
+        {
+          "company": "Creators Impex",
+          "highlights": null
+        },
+        {
+          "company": "IBM (PBEL)",
+          "highlights": null
+        }
+      ],
+      "projects": [
+        "lead-tracker-crm",
+        "luxe-e"
+      ],
+      "certifications": [
+        "Full Stack Web Development Industrial Training",
+        "Data Science",
+        "Reactive Architecture: Reactive Microservices",
+        "Introduction to Python",
+        "JPMorganChase Software Engineering Job Simulation"
+      ]
+    },
+    {
+      "id": "non-tech",
+      "label": "Operations and business",
+      "audience": "Operations, coordination and business roles",
+      "headline": "Operations and project lead who improves how teams work.",
+      "summary": "Moved from Operations Lead to Project Lead in a 5-member team, coordinating project work and identifying two bottlenecks that were replaced with automation. Comfortable working with people, tools and processes to get work done.",
+      "skills": [
+        "Git",
+        "GitHub"
+      ],
+      "experience": [
+        {
+          "company": "Creators Impex",
+          "highlights": [
+            3,
+            4
+          ]
+        }
+      ],
+      "projects": [],
+      "certifications": [
+        "Introduction to Python",
+        "JPMorganChase Software Engineering Job Simulation"
+      ]
+    },
+    {
+      "id": "technical-function",
+      "label": "Technical function",
+      "audience": "Product, analytics, QA and technical support roles",
+      "headline": "Builder who turns team requirements into working tools.",
+      "summary": "Gathered requirements from the team that would use it, then built and tested an internal CRM with them. Strong at workflow design, process improvement and finding bottlenecks, with hands-on skills in SQL, Python and JavaScript.",
+      "skills": [
+        "SQL",
+        "Python",
+        "JavaScript",
+        "MySQL",
+        "Git",
+        "GitHub",
+        "Postman"
+      ],
+      "experience": [
+        {
+          "company": "Creators Impex",
+          "highlights": [
+            0,
+            3,
+            4
+          ]
+        },
+        {
+          "company": "IBM (PBEL)",
+          "highlights": [
+            1,
+            3
+          ]
+        }
+      ],
+      "projects": [
+        "lead-tracker-crm",
+        "luxe-e"
+      ],
+      "certifications": [
+        "Data Science",
+        "Introduction to Python",
+        "JPMorganChase Software Engineering Job Simulation"
+      ]
     }
   ]
 }
